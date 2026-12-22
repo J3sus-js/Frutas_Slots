@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frutas de Oro</title>
+<meta name="claude:search" content="Tragamonedas de frutas con 5 rodillos, 3 filas y 20 líneas de pago, con créditos ficticios. Tiene comodín, giro rápido, sonido, tabla de premios e historial. Estética de casino oscuro con detalles dorados.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--oro:#f3c65b;--fondo:#12061f;--panel:#24103a;--txt:#fff4dc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#4a1762,var(--fondo) 65%) var(--fondo);color:var(--txt);font-family:system-ui,sans-serif;min-height:100%;padding:12px;text-align:center}
+main{max-width:720px;margin:auto}
+h1{font:900 clamp(1.7rem,7vw,3rem) 'Lilita One',system-ui,sans-serif;color:var(--oro);text-shadow:0 3px 0 #7a4a08,0 0 24px #f3c65b88;margin:6px 0 12px}
+.marco{padding:8px;border-radius:20px;background:linear-gradient(160deg,#fff0a8,#b97a16 35%,#ffe08a 65%,#8a560c);box-shadow:0 0 36px #f3c65b44}
+#rodillos{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#0a0312;padding:6px;border-radius:14px}
+.r{aspect-ratio:1/3;overflow:hidden;position:relative;background:linear-gradient(#2a1540,#4a2a66,#2a1540);border-radius:8px}
+.tira{position:absolute;top:0;left:0;width:100%}
+.c{width:100%;aspect-ratio:1;padding:7%}
+.c svg{width:100%;height:100%;display:block}
+.c.win{background:#f3c65b55;box-shadow:inset 0 0 0 3px var(--oro);border-radius:8px;animation:p .6s infinite alternate}
+@keyframes p{to{transform:scale(.9);filter:brightness(1.5)}}
+#msg{min-height:3.2em;display:flex;align-items:center;justify-content:center;font-weight:700;margin:8px 0}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.panel div{background:var(--panel);border:1px solid #f3c65b77;border-radius:12px;padding:8px;font-size:.8rem}
+.panel b,.panel select{display:block;width:100%;font-size:1.3rem;color:var(--oro);background:none;border:0;text-align:center;font-family:inherit;font-weight:700}
+select option{background:var(--panel)}
+button{font:700 .95rem system-ui,sans-serif;color:var(--txt);background:var(--panel);border:1px solid var(--oro);border-radius:999px;padding:11px 16px;cursor:pointer;transition:transform .1s,filter .2s}
+button:hover{filter:brightness(1.25)}button:active{transform:scale(.94)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #fff}
+.botones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+#spin{order:-1;width:100%;font:900 1.7rem 'Lilita One',system-ui,sans-serif;color:#3a1d00;background:linear-gradient(#ffeb9a,#e7a521);box-shadow:0 5px 0 #84540a}
+[aria-pressed=true]{background:var(--oro);color:#2a1500}
+#hist{list-style:none;padding:0;font-size:.85rem;line-height:1.7}
+dialog{background:var(--panel);color:var(--txt);border:2px solid var(--oro);border-radius:16px;max-width:420px;width:92%;max-height:85%;font-size:.9rem}
+table{width:100%;border-collapse:collapse}td{padding:3px;border-bottom:1px solid #fff2}td svg{width:32px;height:32px;vertical-align:middle}
+.lineas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:.7rem}
+.lineas i{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}.lineas u{aspect-ratio:1;background:#fff3}.lineas u.on{background:var(--oro)}
+#gran{position:fixed;inset:0;display:none;place-content:center;background:#000a;font:900 clamp(2rem,10vw,4rem) 'Lilita One',system-ui,sans-serif;color:var(--oro);overflow:hidden;z-index:5}
+#gran em{position:absolute;top:-30px;width:18px;height:18px;border-radius:50%;background:radial-gradient(#fff3a0,#d69512);animation:caer 1.8s linear infinite}
+@keyframes caer{to{transform:translateY(110vh) rotateY(720deg)}}
+@media(prefers-reduced-motion:reduce){.c.win,#gran em{animation:none}}
+
+:root{--panel:#1d0b31}
+body{background:radial-gradient(ellipse at 15% 20%,#8b2bb955,transparent 45%),radial-gradient(ellipse at 85% 30%,#d9921e33,transparent 45%),radial-gradient(circle at 50% 30%,#35104f,#05010a 75%) #05010a;overflow-x:hidden}
+.polvo{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 9px 2px #f3c65b;opacity:.5;pointer-events:none;animation:flota 6s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-40px);opacity:.05}}
+main{position:relative}
+h1{background:linear-gradient(#fffbe0,#ffd23f 45%,#a96a08 60%,#ffe58a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 2px #000) drop-shadow(0 0 14px #f3b72f88)}
+.marco{padding:14px 10px;border:2px solid #fff3b8;box-shadow:inset 0 0 0 3px #7c4b05,0 0 30px #ffbd2f77,0 0 70px #9a2fd066,0 14px 24px #000;position:relative}
+.marco:before,.marco:after{content:"";position:absolute;left:5%;right:5%;top:4px;height:6px;background:radial-gradient(circle,#fff 30%,#ffcf3f 50%,transparent 60%) 0/22px 6px;animation:luz .8s steps(2) infinite}
+.marco:after{top:auto;bottom:4px}
+@keyframes luz{50%{opacity:.35}}
+#rodillos{position:relative;gap:5px;background:linear-gradient(90deg,#8a560c,#ffe99a,#8a560c);box-shadow:0 0 0 3px #3a2103}
+.r{background:linear-gradient(#08010f,#35165a 30%,#592a80 50%,#35165a 70%,#08010f);box-shadow:inset 0 0 14px #000}
+.r:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000b,transparent 22% 78%,#000b),linear-gradient(115deg,#fff3 0 18%,transparent 38%)}
+.c{padding:5%}.c svg{filter:drop-shadow(0 4px 3px #000a)}
+.c.win{background:radial-gradient(#ffe873aa,#f3a51b22 70%)}
+.gira .tira{filter:blur(1.6px)}
+.tope{animation:tope .25s}@keyframes tope{50%{filter:brightness(1.8)}}
+#trazos{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;z-index:2}
+#trazos polyline{fill:none;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #fff);opacity:.85}
+.panel div{background:linear-gradient(#3b1960,#0d0318);border:2px solid #d9a93f;box-shadow:inset 0 1px 0 #fff4,0 4px 8px #0008}
+button{background:linear-gradient(#54247f,#1a082d);box-shadow:inset 0 1px 0 #fff5,0 3px 0 #000}
+[aria-pressed=true]{background:linear-gradient(#fff0a0,#d9981c)}
+#spin{justify-self:center;max-width:420px;border:3px solid #fff6c0;background:linear-gradient(#fff6ad,#ffc928 45%,#e28b00 55%,#ffd545);box-shadow:0 6px 0 #7a4300,0 0 28px #ffc52e99;letter-spacing:.12em}
+.moneda{position:fixed;left:50%;top:45%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8c4,#f0b320 55%,#7a4300);border:2px solid #ffe27a;pointer-events:none;z-index:6}
+@media(max-width:480px){body{padding:8px 6px}h1{margin:2px 0 8px}#msg{min-height:2.6em;margin:4px 0;font-size:.85rem}.botones{gap:6px;margin:8px 0}.botones button:not(#spin){padding:9px 11px;font-size:.82rem}}
+@media(max-height:560px){main{max-width:520px}}
+@media(prefers-reduced-motion:reduce){.polvo,.marco:before,.marco:after,.tope{animation:none}.gira .tira{filter:none}}
+
+:root{color-scheme:light;--panel:#6a1b8f}
+body{background:linear-gradient(#35b6ff,#c9f2ff 70%,#62c33a) fixed #35b6ff;color:#fff}
+.polvo{display:none}.escena{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1{font-size:clamp(2.4rem,11vw,4.2rem);line-height:1;background:linear-gradient(#fff36b 20%,#ff9d00 50%,#ff2f7e 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px #fff;filter:drop-shadow(0 4px 0 #6a1b8f) drop-shadow(0 8px 6px #0005);transform:rotate(-2deg)}
+.marco{background:repeating-linear-gradient(90deg,#e8922f 0 46px,#c96f1c 46px 49px);border:4px solid #7a3d0c;box-shadow:inset 0 0 0 3px #ffc26a,0 12px 20px #0006}
+#rodillos{background:#8a3fb5;box-shadow:0 0 0 4px #ff77d4,0 0 18px #fff}
+.r{background:#fff;box-shadow:none}.r:after{display:none}
+.c{background:radial-gradient(#fff 45%,#ffd3f1);border:1px solid #e79ad8;padding:6%}
+.c svg{filter:drop-shadow(0 4px 2px #6a1b8f55) saturate(1.25)}
+.c.win{background:radial-gradient(#fff 25%,#ffe23d)}
+#msg{width:fit-content;margin:10px auto;padding:6px 18px;background:#4b0f70dd;border-radius:99px;min-height:2.6em}
+.barra{background:#3a0d59e8;border:3px solid #ff77d4;border-radius:22px;padding:10px}
+.panel div{background:#24063a;border-color:#ffd23f}
+.giro{display:flex;justify-content:center;align-items:center;gap:18px;margin:10px 0}
+.giro button{width:48px;height:48px;padding:0;border-radius:50%;font-size:1.6rem}
+.giro #spin{width:96px;height:96px;order:0;background:radial-gradient(circle at 35% 30%,#aaff6a,#2fae1e 60%,#146b0c);border:5px solid #fff;color:#fff;box-shadow:0 6px 0 #0d4d08,0 0 24px #fff9}
+#spin svg{width:62%;height:62%}#spin:disabled svg{animation:vuelta .7s linear infinite}@keyframes vuelta{to{transform:rotate(360deg)}}
+.botones{margin:0}.botones button{font-size:.82rem;padding:8px 12px}
+h3,#hist,main>small{background:#3a0d59dd;margin:10px auto 0;padding:6px 12px;border-radius:14px;width:fit-content;display:block}
+#tabla{display:none}
+@media(min-width:1040px){#tabla{display:block;position:absolute;left:calc(100% + 16px);top:90px;width:150px;background:#c96f1c;border:4px solid #7a3d0c;border-radius:16px;padding:8px;font-size:.8rem}#tabla p{display:flex;align-items:center;justify-content:space-between;margin:4px 0}#tabla svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){#spin:disabled svg{animation:none}}
+
+body{background:#15101f;color:#f4f1f8}
+h1{font-size:1.8rem;transform:none;-webkit-text-stroke:0;filter:none;background:none;color:#ffd23f;margin:8px 0 14px}
+main{max-width:520px}
+.marco{background:#241c33;border:0;box-shadow:none;padding:8px}.marco:before,.marco:after{display:none}
+#rodillos{background:#d9d4e3;box-shadow:none;gap:2px}.c{background:#fff;border:0}.c.win{background:#ffe680}
+#msg{background:none;font-weight:500;font-size:.9rem}
+.barra{background:none;border:0;padding:0}
+.panel div{background:#241c33;border:0;box-shadow:none}
+.giro #spin{width:84px;height:84px;background:#ffd23f;color:#2a1c00;border:0;box-shadow:none}
+.giro button,.botones button{background:#241c33;border:0;box-shadow:none}
+[aria-pressed=true],.botones [aria-pressed=true]{background:#4a3b68;color:#ffd23f}
+#aviso{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));width:min(92%,320px);transform:translate(-50%,-200%);visibility:hidden;display:flex;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;color:#1d1230;border-left:6px solid #2fae1e;border-radius:14px;box-shadow:0 8px 24px #0008;z-index:4;transition:.35s}
+#aviso.ver{transform:translate(-50%,0);visibility:visible}
+
+:root{color-scheme:light;--panel:#fff;--oro:#6d4aff;--txt:#211d2b}
+body{min-height:100vh;padding:24px 14px;background:#f7f6f9;color:var(--txt)}
+main{max-width:520px}
+h1{margin:8px 0 18px;color:#292334;font:700 1.7rem system-ui,sans-serif;filter:none;transform:none}
+.marco{padding:5px;border:0;border-radius:16px;background:#e9e6ef;box-shadow:none}
+#rodillos{position:relative;gap:3px;padding:4px;border-radius:12px;background:#e9e6ef;box-shadow:none}
+.r{border-radius:8px;background:#f4f2f7;box-shadow:none}
+.r:after{display:none}
+.c{padding:5%;border:0;background:#fff}
+.c svg{filter:none}
+.c.win{border-radius:8px;background:#fff2bf;box-shadow:inset 0 0 0 2px #f0c24b;animation:none}
+.gira .tira{filter:blur(1px)}
+.tope{animation:none}
+#trazos{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:2}
+#trazos polyline{fill:none;stroke-width:3;vector-effect:non-scaling-stroke;opacity:.8}
+#msg{min-height:2.8em;margin:10px 0;color:#625c6c;font-size:.92rem;font-weight:500}
+.barra{padding:0;border:0;background:none}
+.panel{gap:8px}
+.panel div{padding:12px 6px;border:1px solid #e9e6ef;border-radius:12px;background:#fff;box-shadow:none;color:#777181}
+.panel b,.panel select{margin-top:4px;color:#292334;font-size:1.1rem}
+select option{background:#fff;color:#292334}
+.giro{display:flex;justify-content:center;align-items:center;gap:16px;margin:14px 0}
+.giro button{width:44px;height:44px;padding:0;border:1px solid #e9e6ef;border-radius:50%;background:#fff;color:#393344;font-size:1.4rem}
+.giro #spin{order:0;width:68px;height:68px;border:0;background:#6d4aff;color:#fff;box-shadow:none}
+#spin svg{width:55%;height:55%}
+.botones{gap:8px;margin:4px 0}
+.botones button{padding:9px 12px;border:1px solid #e9e6ef;border-radius:10px;background:#fff;color:#4d4659;box-shadow:none;font-size:.82rem}
+button{transition:background-color .15s,color .15s,transform .1s}
+button:hover{filter:none;background:#f0edf6}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:3px solid #a895ff;outline-offset:2px}
+[aria-pressed=true],.botones [aria-pressed=true]{background:#eee9ff;color:#5637cf}
+dialog{border:1px solid #e2deea;border-radius:16px;background:#fff;color:#292334;box-shadow:0 16px 48px #211d2b22}
+dialog button{border:1px solid #e9e6ef;background:#f7f6f9;color:#393344}
+td{border-color:#eeeaf2}
+.lineas u{background:#eeeaf2}.lineas u.on{background:#c9baff}
+#gran{background:#211d2bdd;color:#fff;font:700 clamp(2rem,9vw,3rem) system-ui,sans-serif}
+#gran em{display:none}
+#aviso{border:1px solid #e9e6ef;border-left:4px solid #6d4aff;border-radius:12px;box-shadow:0 8px 28px #211d2b18}
+#carga{position:fixed;inset:0;z-index:10;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;background:#f7f6f9;color:#292334;transition:opacity .25s,visibility .25s}
+#carga.salir{opacity:0;visibility:hidden;pointer-events:none}
+#carga strong{font-size:1.1rem}
+#broma-carga{margin:0;color:#777181;font-size:.9rem}
+.progreso{width:min(220px,65vw);height:4px;overflow:hidden;border-radius:99px;background:#e9e6ef}
+.progreso span{display:block;width:40%;height:100%;border-radius:inherit;background:#6d4aff;animation:cargar .9s ease-in-out infinite alternate}
+@keyframes cargar{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
+@media(max-width:420px){body{padding:16px 8px}h1{margin:4px 0 12px}.panel{gap:5px}.panel div{padding:10px 4px}.botones{gap:6px}}
+@media(prefers-reduced-motion:reduce){.progreso span{animation:none;transform:translateX(75%)}.gira .tira{filter:none}#aviso{transition:none}}
+</style>
+</head>
+<body>
+<div id="carga" role="status" aria-live="polite">
+<strong>Frutas de Oro</strong>
+<p id="broma-carga">Preparando las frutas…</p>
+<div class="progreso" aria-hidden="true"><span></span></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><radialGradient id="R" cx=".35" cy=".3" r=".8"><stop stop-color="#ffb3bd"/><stop offset=".5" stop-color="#e50b35"/><stop offset="1" stop-color="#60000f"/></radialGradient><radialGradient id="Y" cx=".35" cy=".3" r=".8"><stop stop-color="#fffdd0"/><stop offset=".5" stop-color="#ffd60a"/><stop offset="1" stop-color="#b87400"/></radialGradient><radialGradient id="O" cx=".35" cy=".3" r=".8"><stop stop-color="#ffe0a3"/><stop offset=".5" stop-color="#ff8a00"/><stop offset="1" stop-color="#a33b00"/></radialGradient><radialGradient id="P" cx=".35" cy=".3" r=".8"><stop stop-color="#eab8ff"/><stop offset=".5" stop-color="#8d27cf"/><stop offset="1" stop-color="#2b0552"/></radialGradient><radialGradient id="U" cx=".35" cy=".3" r=".8"><stop stop-color="#cfd2ff"/><stop offset=".5" stop-color="#5b4be0"/><stop offset="1" stop-color="#1b1066"/></radialGradient><radialGradient id="G" cx=".35" cy=".3" r=".8"><stop stop-color="#c6ff9a"/><stop offset=".5" stop-color="#2f9e2f"/><stop offset="1" stop-color="#063d0c"/></radialGradient><radialGradient id="D" cx=".35" cy=".3" r=".8"><stop stop-color="#fff8c4"/><stop offset=".5" stop-color="#f0b320"/><stop offset="1" stop-color="#7a4300"/></radialGradient></defs>
+<symbol id="s0" viewBox="0 0 64 64"><path d="M19 40Q24 17 45 7Q37 24 45 39" fill="none" stroke="#5a8f1e" stroke-width="3.5" stroke-linecap="round"/><path d="M44 8Q55 1 62 11Q52 20 44 8" fill="url(#G)" stroke="#0b4d12"/><circle cx="19" cy="45" r="15" fill="url(#R)"/><ellipse cx="13.75" cy="39.0" rx="4.8" ry="2.6999999999999997" fill="#fff" opacity=".75" transform="rotate(-35 13.75 39.0)"/><circle cx="45" cy="44" r="15" fill="url(#R)"/><ellipse cx="39.75" cy="38.0" rx="4.8" ry="2.6999999999999997" fill="#fff" opacity=".75" transform="rotate(-35 39.75 38.0)"/></symbol>
+<symbol id="s1" viewBox="0 0 64 64"><path d="M3 36Q7 31 10 30Q19 11 37 13Q51 16 56 27Q62 28 61 33Q58 37 55 37Q45 54 28 52Q13 50 9 41Q4 41 3 36Z" fill="url(#Y)" stroke="#9a6200"/><ellipse cx="23" cy="23" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(-35 23 23)"/><path d="M40 15Q45 1 60 6Q55 19 40 15" fill="url(#G)" stroke="#0b4d12"/></symbol>
+<symbol id="s2" viewBox="0 0 64 64"><circle cx="32" cy="36" r="26" fill="url(#O)"/><ellipse cx="22.9" cy="25.6" rx="8.32" ry="4.68" fill="#fff" opacity=".75" transform="rotate(-35 22.9 25.6)"/><g fill="#a84300" opacity=".5"><circle cx="42" cy="44" r="1"/><circle cx="35" cy="51" r="1"/><circle cx="47" cy="36" r="1"/><circle cx="29" cy="44" r="1"/></g><path d="M31 13Q40-2 57 8Q46 22 31 13" fill="url(#G)" stroke="#0b4d12"/></symbol>
+<symbol id="s3" viewBox="0 0 64 64"><path d="M32 13C54 6 62 28 55 44C47 63 17 63 9 44C2 28 10 6 32 13Z" fill="url(#P)"/><path d="M33 14Q21 34 32 59" fill="none" stroke="#3b0768" stroke-width="2" opacity=".7"/><ellipse cx="21" cy="25" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(-35 21 25)"/><path d="M32 14Q31 6 38 2" fill="none" stroke="#6b4a12" stroke-width="3.5"/><path d="M35 10Q46 1 55 9Q45 17 35 10" fill="url(#G)" stroke="#0b4d12"/></symbol>
+<symbol id="s4" viewBox="0 0 64 64"><circle cx="17" cy="23" r="10" fill="url(#U)"/><ellipse cx="13.5" cy="19.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 13.5 19.0)"/><circle cx="47" cy="23" r="10" fill="url(#U)"/><ellipse cx="43.5" cy="19.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 43.5 19.0)"/><circle cx="32" cy="21" r="10" fill="url(#U)"/><ellipse cx="28.5" cy="17.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 28.5 17.0)"/><circle cx="24" cy="36" r="10" fill="url(#U)"/><ellipse cx="20.5" cy="32.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 20.5 32.0)"/><circle cx="40" cy="36" r="10" fill="url(#U)"/><ellipse cx="36.5" cy="32.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 36.5 32.0)"/><circle cx="32" cy="50" r="10" fill="url(#U)"/><ellipse cx="28.5" cy="46.0" rx="3.2" ry="1.7999999999999998" fill="#fff" opacity=".75" transform="rotate(-35 28.5 46.0)"/><path d="M32 13Q31 4 40 2" fill="none" stroke="#6b4a12" stroke-width="3.5"/><path d="M31 11Q20-2 9 8Q18 19 31 11" fill="url(#G)" stroke="#0b4d12"/></symbol>
+<symbol id="s5" viewBox="0 0 64 64"><path d="M2 20H62Q59 59 32 59T2 20Z" fill="url(#G)"/><path d="M7 20H57Q54 52 32 52T7 20Z" fill="#eaffd0"/><path d="M11 20H53Q50 47 32 47T11 20Z" fill="url(#R)"/><g fill="#1c0206"><ellipse cx="21" cy="28" rx="2" ry="3"/><ellipse cx="32" cy="36" rx="2" ry="3"/><ellipse cx="43" cy="28" rx="2" ry="3"/><ellipse cx="39" cy="24" rx="1.5" ry="2"/></g><ellipse cx="19" cy="23" rx="8" ry="2" fill="#fff" opacity=".75" transform="rotate(-35 19 23)"/></symbol>
+<symbol id="s6" viewBox="0 0 64 64"><path d="M8 8H58V19Q40 37 39 59H17Q19 37 39 23H22V30H8Z" fill="#4a0010" transform="translate(2 3)"/><path d="M8 7H57V18Q39 36 38 58H17Q19 36 39 21H22V29H8Z" fill="url(#R)" stroke="url(#D)" stroke-width="4" stroke-linejoin="round"/><path d="M12 11H52" stroke="#fff" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="s7" viewBox="0 0 64 64"><path d="M32 1l9 19 22 3-16 15 4 22-19-11-19 11 4-22L1 23l22-3Z" fill="url(#D)" stroke="#fff3b0" stroke-width="1.5"/><path d="M32 9V32L13 26l13-3Z" fill="#fff" opacity=".35"/><rect x="9" y="27" width="46" height="17" rx="8" fill="url(#P)" stroke="url(#D)" stroke-width="2.5"/><text x="32" y="40" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff" font-family="system-ui">WILD</text></symbol>
+</svg>
+<main>
+<h1>Frutas de Oro</h1>
+<div class="marco"><div id="rodillos"></div></div>
+<div id="msg" aria-live="polite">Pulsa SPIN para jugar. 20 líneas activas.</div>
+<div class="barra">
+<div class="panel">
+<div>Créditos<b id="saldo"></b></div>
+<div><label for="apuesta">Apuesta</label><select id="apuesta"></select></div>
+<div>Premio<b id="premio">0</b></div>
+</div>
+<div class="giro"><button id="menos" aria-label="Bajar apuesta">−</button><button id="spin" aria-label="Girar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 13.700-5L20 3v8h-8l3-3a5 5 0 0 0-8 3ZM20 13a8 8 0 0 1-13.700 5L4 21v-8h8l-3 3a5 5 0 0 0 8-3Z" fill="currentColor"/></svg></button><button id="mas" aria-label="Subir apuesta">+</button></div>
+<div class="botones">
+<button id="turbo" aria-pressed="false">⚡ Turbo</button>
+<button id="sonido" aria-pressed="true">♪ Sonido</button>
+<button id="info">ℹ Premios</button>
+<button id="reset">Reiniciar saldo</button>
+</div>
+</div>
+
+</main>
+<dialog id="dlg"></dialog>
+<div id="gran"></div>
+<div id="aviso" role="status"></div>
+<script id="logica">
+// Lógica pura, sin interfaz
+const Logica={
+ nombres:['Cereza','Limón','Naranja','Ciruela','Uvas','Sandía','Siete','Comodín'],
+ pesos:[22,20,17,14,11,9,5,4],
+ pagos:[[4,12,40],[4,15,50],[8,25,70],[12,30,90],[15,45,150],[20,70,220],[40,150,800],[80,400,1600]],
+ // fila (0 arriba, 2 abajo) de cada línea en los 5 rodillos
+ lineas:'11111 00000 22222 01210 21012 00100 22122 12221 10001 10101 12121 01010 21212 11011 11211 00122 22100 01110 21112 02020'.split(' ').map(l=>[...l].map(Number)),
+ simbolo(){let n=Math.random()*this.pesos.reduce((a,b)=>a+b);return this.pesos.findIndex(p=>(n-=p)<0)},
+ girar(){return Array.from({length:5},()=>[this.simbolo(),this.simbolo(),this.simbolo()])},
+ linea(s){
+  let base=s.find(x=>x!==7)??7,n=0;
+  while(n<5&&(s[n]===base||s[n]===7))n++;
+  let w=0;while(w<5&&s[w]===7)w++;
+  const comodin=base!==7&&s.slice(0,n).includes(7);
+  let r={base,n,pago:n>=3?this.pagos[base][n-3]*(comodin?2:1):0,x2:comodin};
+  if(w>=3&&this.pagos[7][w-3]>r.pago)r={base:7,n:w,pago:this.pagos[7][w-3],x2:false};
+  return r;
+ },
+ evaluar(g,apuesta){
+  const porLinea=apuesta/20,ganadas=[];
+  this.lineas.forEach((l,i)=>{const r=this.linea(l.map((f,c)=>g[c][f]));
+   if(r.pago)ganadas.push({...r,num:i+1,total:r.pago*porLinea,celdas:l.slice(0,r.n).map((f,c)=>[c,f])})});
+  return{ganadas,total:ganadas.reduce((a,x)=>a+x.total,0)};
+ }
+};
+</script>
+<script>
+const $=id=>document.getElementById(id),L=Logica,APUESTAS=[20,40,100,200,500];
+const icono=s=>`<svg role="img" aria-label="${L.nombres[s]}"><use href="#s${s}"/></svg>`;
+const celda=s=>`<div class="c">${icono(s)}</div>`;
+let saldo=1000,apuesta=20,girando=false,turbo=false,sonido=true,rejilla=L.girar(),audio;
+const tiras=rejilla.map(col=>{const r=document.createElement('div');r.className='r';r.innerHTML=`<div class="tira">${col.map(celda).join('')}</div>`;$('rodillos').append(r);return r.firstChild});
+function tono(f,d=.08,t=0,tipo='triangle'){
+ if(!sonido)return;
+ try{audio??=new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),i=audio.currentTime+t;
+  o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.12,i);g.gain.exponentialRampToValueAtTime(.001,i+d);
+  o.connect(g).connect(audio.destination);o.start(i);o.stop(i+d)}catch(e){}
+}
+function pintar(){
+ const validas=APUESTAS.filter(a=>a<=saldo);
+ if(apuesta>saldo&&validas.length)apuesta=validas.at(-1);
+ $('apuesta').innerHTML=APUESTAS.map(a=>`<option ${a>saldo?'disabled':''} ${a===apuesta?'selected':''}>${a}</option>`).join('');
+ $('saldo').textContent=saldo.toLocaleString('es');
+ $('apuesta').disabled=$('reset').disabled=$('menos').disabled=$('mas').disabled=girando;
+ $('spin').disabled=girando||apuesta>saldo;
+}
+async function girar(){
+ if(girando||apuesta>saldo)return;
+ girando=true;$('trazos')?.remove();const coste=apuesta;saldo-=coste;pintar();
+ $('premio').textContent=0;$('msg').textContent='Girando…';tono(220,.15,0,'sawtooth');
+ const nueva=L.girar(),res=L.evaluar(nueva,coste);
+ await Promise.all(tiras.map((t,c)=>{
+  const extra=(turbo?5:14)+c*(turbo?2:5),total=extra+6;
+  t.innerHTML=[...nueva[c],...Array.from({length:extra},()=>L.simbolo()),...rejilla[c]].map(celda).join('');
+  const a=t.animate([{transform:`translateY(-${(total-3)/total*100}%)`},{transform:'translateY(0)'}],
+   {duration:(turbo?350:1100)+c*(turbo?90:320),easing:'cubic-bezier(.2,.7,.25,1.04)',fill:'backwards'});
+  t.parentNode.classList.add('gira');t.parentNode.classList.remove('tope');
+  return a.finished.then(()=>{t.parentNode.classList.remove('gira');t.parentNode.classList.add('tope');t.innerHTML=nueva[c].map(celda).join('');tono(130+c*30,.1,0,'square')});
+ }));
+ rejilla=nueva;saldo+=res.total;girando=false;
+ res.ganadas.forEach(g=>g.celdas.forEach(([c,f])=>tiras[c].children[f].classList.add('win')));
+ $('premio').textContent=res.total;
+ if(res.total){trazar(res.ganadas);avisar(res.total,coste)}
+ if(res.total){
+  const x2=res.ganadas.some(g=>g.x2)?' Comodín x2 incluido.':'';
+  $('msg').textContent=`${res.total>coste?'¡Ganaste':'Recuperas'} ${res.total} créditos! Líneas: ${res.ganadas.map(g=>g.num).join(', ')}.${x2}`;
+  [523,659,784,1047].forEach((f,i)=>tono(f,.2,i*.09));
+  if(res.total>=coste*10)celebrar(res.total,coste);
+ }else $('msg').textContent='Sin premio esta vez.';
+ if(saldo<APUESTAS[0])$('msg').textContent+=' Saldo insuficiente: reinicia para seguir.';
+ pintar();
+}
+function trazar(ganadas){
+ $('rodillos').insertAdjacentHTML('beforeend',`<svg id="trazos" viewBox="0 0 500 300" preserveAspectRatio="none">${ganadas.map(g=>`<polyline stroke="hsl(${g.num*47},100%,65%)" points="${L.lineas[g.num-1].map((f,c)=>`${c*100+50},${f*100+50}`).join(' ')}"/>`).join('')}</svg>`);
+}
+let avisoT;
+function avisar(total,coste){
+ const a=$('aviso');a.innerHTML=`<b>${total>coste?'🎉 ¡Ganaste!':'Premio recibido'}</b><span>+${total} créditos</span>`;
+ a.classList.add('ver');clearTimeout(avisoT);avisoT=setTimeout(()=>a.classList.remove('ver'),2800);
+}
+function celebrar(total,coste){
+ const g=$('gran');
+ g.innerHTML=`<div>${total>=coste*30?'¡MEGA PREMIO!':'¡GRAN PREMIO!'}<br>+${total}</div>`+Array.from({length:40},()=>`<em style="left:${Math.random()*100}%;animation-delay:${Math.random()*1.5}s"></em>`).join('');
+ g.style.display='grid';[784,988,1175,1568,1175,1568].forEach((f,i)=>tono(f,.25,.4+i*.14));
+ const cerrar=()=>{g.style.display='none';clearTimeout(t)},t=setTimeout(cerrar,3500);g.onclick=cerrar;
+}
+$('spin').onclick=girar;
+$('apuesta').onchange=e=>{apuesta=+e.target.value;pintar();tono(600)};
+for(const id of['turbo','sonido'])$(id).onclick=()=>{
+ if(id==='turbo')turbo=!turbo;else sonido=!sonido;
+ $(id).setAttribute('aria-pressed',id==='turbo'?turbo:sonido);tono(700);
+};
+$('reset').onclick=()=>{if(girando)return;$('trazos')?.remove();document.querySelectorAll('.win').forEach(e=>e.classList.remove('win'));saldo=1000;apuesta=20;$('premio').textContent=0;$('msg').textContent='Saldo reiniciado a 1.000 créditos.';pintar()};
+$('info').onclick=()=>{
+ $('dlg').innerHTML=`<h2>Tabla de premios</h2><p>Multiplicador sobre la apuesta por línea (apuesta total ÷ 20).</p>
+ <table><tr><td>Símbolo</td><td>x3</td><td>x4</td><td>x5</td></tr>${L.pagos.map((p,s)=>`<tr><td>${icono(s)} ${L.nombres[s]}</td>${p.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>
+ <p>Ganan 3 o más símbolos iguales seguidos desde el primer rodillo de la izquierda. Se suman todas las líneas; en cada línea cuenta el mejor premio.</p>
+ <p>El comodín sustituye a cualquier fruta y al siete, y duplica (x2) el premio de la línea en la que ayuda.</p><h3>20 líneas</h3>
+ <div class="lineas">${L.lineas.map((l,i)=>`<span><i>${[0,1,2].flatMap(f=>l.map(v=>`<u class="${v===f?'on':''}"></u>`)).join('')}</i>${i+1}</span>`).join('')}</div>
+ <p><button onclick="dlg.close()">Cerrar</button></p>`;
+ $('dlg').showModal();
+};
+document.onkeydown=e=>{if(e.code==='Space'&&!$('dlg').open&&e.target===document.body){e.preventDefault();girar()}};
+for(const[id,d]of[['menos',-1],['mas',1]])$(id).onclick=()=>{if(girando)return;const n=APUESTAS[APUESTAS.indexOf(apuesta)+d];if(n&&n<=saldo){apuesta=n;pintar();tono(600)}};
+pintar();
+const bromasCarga=[
+ 'Alineando las cerezas. Una se escapó.',
+ 'Convenciendo a las uvas de que vayan en racimo.',
+ 'El limón preguntó si esto cuenta como ejercicio.'
+];
+$('broma-carga').textContent=bromasCarga[Math.floor(Math.random()*bromasCarga.length)];
+setTimeout(()=>$('carga').classList.add('salir'),1100);
+</script>
+</body>
+</html>
